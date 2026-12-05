@@ -6,6 +6,15 @@ The lines are the admin's words, stored as typed. The app does not generate a sc
 
 Website: https://imrandev.bd
 
+## Features
+
+- **Lines the house wrote.** An admin types each sentence. Staff may add lines. The board never drafts a replacement paragraph for you.
+- **One pin each calendar day.** A member pins one line to a date. The database keeps a single row for that person and that day.
+- **A second pin replaces the first.** Pinning again on the same day swaps the sentence. The day still counts once when PIN_COUNT files the week.
+- **A filed count of days.** PIN_COUNT stores how many days this Monday-start week have a pin. Last week stays out of this file.
+- **The pinEnabled flag.** When pinEnabled is off, the job refuses to file a number. The pins remain. Nothing is invented in their place.
+- **A CSV of the board.** Download dates and lines, or the filed week counts. The file is a record, not a score.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, ESLint, Prisma with SQLite at `prisma/dev.db`, bcryptjs password hashes, and jose HS256 sessions in an httpOnly cookie. Roles are ADMIN, STAFF, and USER. There is no Redis, email delivery, checkout, file upload, or live model.
